@@ -1,0 +1,54 @@
+<svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Detailed human silhouette in a handstand pose, with muscle definition -->
+  <g transform="translate(200, 200)">
+    <!-- Main Body Shape -->
+    <path d="
+      M -20, 135 
+      C -25, 135 -30, 130 -30, 125 
+      L -25, 45 
+      C -28, 45 -35, 40 -38, 25 
+      C -42, 10 -45, -20 -45, -45 
+      C -45, -70 -35, -95 -15, -105 
+      L -12, -190 
+      C -12, -200 -8, -205 -2, -205 
+      L 2, -205 
+      C 8, -205 12, -200 12, -190 
+      L 15, -105 
+      C 35, -95 45, -70 45, -45 
+      C 45, -20 42, 10 38, 25 
+      C 35, 40 28, 45 25, 45 
+      L 30, 125 
+      C 30, 130 25, 135 20, 135 
+      Z
+    " fill="white"/>
+    
+    <!-- Head (Upside down) -->
+    <path d="
+      M -18, 55 
+      C -18, 85 18, 85 18, 55 
+      C 18, 35 -18, 35 -18, 55 
+      Z
+    " fill="white"/>
+    
+    <!-- Arms -->
+    <path d="
+      M -22, 45 
+      L -35, 135 
+      M 22, 45 
+      L 35, 135
+    " stroke="white" stroke-width="12" stroke-linecap="round"/>
+    
+    <!-- Hands -->
+    <path d="M -35, 135 L -50, 140" stroke="white" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 35, 135 L 50, 140" stroke="white" stroke-width="8" stroke-linecap="round"/>
+    
+    <!-- Muscle Definition Lines (subtle) -->
+    <path d="M -20, -10 L -15, -60" stroke="black" stroke-opacity="0.1" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 20, -10 L 15, -60" stroke="black" stroke-opacity="0.1" stroke-width="2" stroke-linecap="round"/>
+    <path d="M -25, 80 L -30, 120" stroke="black" stroke-opacity="0.1" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 25, 80 L 30, 120" stroke="black" stroke-opacity="0.1" stroke-width="2" stroke-linecap="round"/>
+    
+    <!-- Floor line for stability -->
+    <line x1="-120" y1="140" x2="120" y2="140" stroke="white" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

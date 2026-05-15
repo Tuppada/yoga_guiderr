@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="280" viewBox="0 0 400 280" role="img" aria-label="Pose placeholder">
+  <rect width="400" height="280" rx="24" ry="24" fill="#1e1f2f" stroke="#7ee0c9" stroke-width="6"/>
+  <circle cx="200" cy="90" r="28" fill="#7ee0c9"/>
+  <path d="M170 130 Q200 160 230 130" stroke="#7ee0c9" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <path d="M125 180 L155 130 L170 180" stroke="#7ee0c9" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M275 180 L245 130 L230 180" stroke="#7ee0c9" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="200" y="240" fill="#c5c6c7" font-family="Segoe UI, Arial, sans-serif" font-size="22" text-anchor="middle">Pose image unavailable</text>
+</svg>

@@ -1,0 +1,9 @@
+{
+  "watch": ["server.js", "database"],
+  "ignore": ["node_modules", "*.db"],
+  "delay": 1000,
+  "ext": "js,json",
+  "env": {
+    "NODE_ENV": "development"
+  }
+}

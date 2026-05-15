@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZenAI - Medical AI Yoga Therapy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient-glow bg-blob-1"></div>
+  <div class="ambient-glow bg-blob-2"></div>
+
+  <main id="main-content" class="app-shell">
+    <section id="onboarding-section" class="grid-layout app-section fade-in">
+      <div class="left-panel card glow-subtle wizard-container">
+        <header class="hero-copy">
+          <p class="eyebrow">ZenAI hackathon edition</p>
+          <h1>Zen<span>AI</span></h1>
+          <p class="hero-subtitle">Medical AI yoga therapy that adapts to your body, goals, and safety profile.</p>
+        </header>
+
+        <div class="wizard-progress" aria-hidden="true">
+          <div class="progress-bar" id="wizard-progress-bar"></div>
+        </div>
+
+        <form id="user-wizard-form" class="wizard-form">
+          <div class="wizard-step active" id="step-1">
+            <div class="section-heading">
+              <p class="step-label">Step 1 of 5</p>
+              <h2>Your profile</h2>
+              <p class="text-muted">Start with the basics so ZenAI can tailor your first plan.</p>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" required placeholder="e.g. YogiMaster99">
+              </div>
+              <div class="form-group">
+                <label for="age">Age</label>
+                <input type="number" id="age" min="5" max="100" required placeholder="e.g. 28">
+              </div>
+              <div class="form-group form-group-wide">
+                <label for="health-problem">Primary goal</label>
+                <select id="health-problem" required>
+                  <option value="back_pain">Back Pain Relief</option>
+                  <option value="stress">Stress &amp; Anxiety</option>
+                  <option value="diabetes">Diabetes Control</option>
+                  <option value="blood_pressure">Blood Pressure Management</option>
+                  <option value="heart_health">Heart Health</option>
+                  <option value="weight_loss">Weight Loss</option>
+                  <option value="belly_fat">Core &amp; Belly Fat</option>
+                </select>
+              </div>
+            </div>
+            <div class="button-group">
+              <button type="button" class="btn primary-btn next-step-btn">Next: Medical History</button>
+            </div>
+          </div>
+
+          <div class="wizard-step" id="step-2">
+            <div class="section-heading">
+              <div class="section-heading-row">
+                <div>
+                  <p class="step-label">Step 2 of 5</p>
+                  <h2>Medical history</h2>
+                </div>
+                <button type="button" id="voice-medical-btn" class="btn secondary-btn small-btn">Speak</button>
+              </div>
+              <p class="text-muted">Select any conditions you currently manage. Our AI will filter unsafe poses.</p>
+            </div>
+            <div class="choice-grid" id="medical-grid">
+              <label class="check-card"><input type="checkbox" name="condition" value="Diabetes"><span>Diabetes</span></label>
+              <label class="check-card"><input type="checkbox" name="condition" value="Hypertension"><span>Hypertension</span></label>
+              <label class="check-card"><input type="checkbox" name="condition" value="Arthritis"><span>Arthritis</span></label>
+              <label class="check-card"><input type="checkbox" name="condition" value="Heart Disease"><span>Heart Disease</span></label>
+              <label class="check-card"><input type="checkbox" name="condition" value="Osteoporosis"><span>Osteoporosis</span></label>
+              <label class="check-card"><input type="checkbox" name="condition" value="Asthma"><span>Asthma</span></label>
+              <label class="check-card"><input type="checkbox" name="condition" value="Pregnancy"><span>Pregnancy</span></label>
+              <label class="check-card"><input type="checkbox" name="condition" value="Vertigo"><span>Vertigo</span></label>
+              <label class="check-card"><input type="checkbox" name="condition" value="Other"><span>Other</span></label>
+              <label class="check-card check-card-full"><input type="checkbox" name="condition" value="None"><span>No major conditions to report</span></label>
+            </div>
+            <div id="condition-other-wrap" class="form-group hidden">
+              <label for="condition-other-input">Other condition</label>
+              <input type="text" id="condition-other-input" placeholder="Type condition details">
+            </div>
+            <div class="button-group mt-2">
+              <button type="button" class="btn secondary-btn prev-step-btn">Back</button>
+              <button type="button" class="btn primary-btn next-step-btn">Next: Surgeries</button>
+            </div>
+          </div>
+
+          <div class="wizard-step" id="step-3">
+            <div class="section-heading">
+              <p class="step-label">Step 3 of 5</p>
+              <div class="section-heading-row">
+                <div>
+                  <h2>Past surgeries</h2>
+                  <p class="text-muted">Have you had any major surgeries?</p>
+                </div>
+                <button type="button" id="voice-surgery-btn" class="btn secondary-btn small-btn">Speak</button>
+              </div>
+            </div>
+            <div class="choice-grid" id="surgery-grid">
+              <label class="check-card"><input type="checkbox" name="surgery" value="Knee Surgery"><span>Knee Surgery</span></label>
+              <label class="check-card"><input type="checkbox" name="surgery" value="Hip Replacement"><span>Hip Replacement</span></label>
+              <label class="check-card"><input type="checkbox" name="surgery" value="Back Surgery"><span>Back/Spine Surgery</span></label>
+              <label class="check-card"><input type="checkbox" name="surgery" value="Shoulder Surgery"><span>Shoulder Surgery</span></label>
+              <label class="check-card"><input type="checkbox" name="surgery" value="Abdominal Surgery"><span>Abdominal Surgery</span></label>
+              <label class="check-card"><input type="checkbox" name="surgery" value="Other"><span>Other</span></label>
+              <label class="check-card check-card-full"><input type="checkbox" name="surgery" value="None"><span>No prior surgeries to report</span></label>
+            </div>
+            <div id="surgery-other-wrap" class="form-group hidden">
+              <label for="surgery-other-input">Other surgery</label>
+              <input type="text" id="surgery-other-input" placeholder="Type surgery details">
+            </div>
+            <div class="button-group mt-2">
+              <button type="button" class="btn secondary-btn prev-step-btn">Back</button>
+              <button type="button" class="btn primary-btn next-step-btn">Next: Fitness Level</button>
+            </div>
+          </div>
+
+          <div class="wizard-step" id="step-4">
+            <div class="section-heading">
+              <p class="step-label">Step 4 of 5</p>
+              <div class="section-heading-row">
+                <div>
+                  <h2>Fitness level and readiness</h2>
+                  <p class="text-muted">This helps ZenAI balance challenge, rest, and recovery in your sequence.</p>
+                </div>
+                <button type="button" id="voice-fitness-btn" class="btn secondary-btn small-btn">Speak</button>
+              </div>
+            </div>
+            <div class="radio-grid">
+              <label class="radio-card"><input type="radio" name="fitnessLevel" value="Beginner" checked><span>Beginner</span></label>
+              <label class="radio-card"><input type="radio" name="fitnessLevel" value="Intermediate"><span>Intermediate</span></label>
+              <label class="radio-card"><input type="radio" name="fitnessLevel" value="Advanced"><span>Advanced</span></label>
+            </div>
+            <div class="form-group">
+              <label for="initial-mood">How are you feeling right now?</label>
+              <select id="initial-mood">
+                <option value="great">Great / Energetic</option>
+                <option value="good">Good</option>
+                <option value="neutral" selected>Neutral</option>
+                <option value="tired">Tired / Exhausted</option>
+                <option value="anxious">Anxious / Stressed</option>
+                <option value="pain">In Pain</option>
+              </select>
+            </div>
+            <div class="button-group mt-2">
+              <button type="button" class="btn secondary-btn prev-step-btn">Back</button>
+              <button type="button" class="btn primary-btn next-step-btn">Review Profile</button>
+            </div>
+          </div>
+
+          <div class="wizard-step" id="step-5">
+            <div class="section-heading">
+              <p class="step-label">Step 5 of 5</p>
+              <h2>Review and launch</h2>
+              <p class="text-muted">Confirm your intake before ZenAI generates a personalized, safety-aware plan.</p>
+            </div>
+            <div class="review-grid">
+              <div class="review-card">
+                <h3>What ZenAI will use</h3>
+                <ul id="profile-review-summary" class="review-list">
+                  <li>Username, age, and goal</li>
+                  <li>Medical conditions and surgeries</li>
+                  <li>Selected fitness level and mood</li>
+                </ul>
+              </div>
+              <div class="review-card ai-preflight-card">
+                <h3>AI readiness check</h3>
+                <p id="profile-review-notes" class="text-muted">Your profile is ready for a safe first recommendation.</p>
+                <div class="form-group">
+                  <label for="ai-provider-select">AI Backend</label>
+                  <select id="ai-provider-select">
+                    <option value="ollama">Ollama (Local)</option>
+                    <option value="openrouter">OpenRouter (Online)</option>
+                    <option value="genai">GenAI Studio (Google)</option>
+                  </select>
+                </div>
+                <div class="thinking-chip">Lightweight AI backend ready to generate</div>
+              </div>
+            </div>
+            <div class="button-group">
+              <button type="button" class="btn secondary-btn prev-step-btn">Back</button>
+              <button type="submit" id="submit-profile-btn" class="btn primary-btn glow">Generate AI Profile</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <aside class="right-panel">
+        <section class="card leaderboard-card">
+          <div class="section-heading compact">
+            <p class="step-label">Live ranking</p>
+            <h2 class="text-center text-glow">Global Leaderboard</h2>
+            <p class="text-muted text-center">See how the top yogis are performing today.</p>
+          </div>
+          <div id="leaderboard-container" class="leaderboard-list">
+            <div class="text-center text-muted">Loading top yogis...</div>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <section id="dashboard-section" class="grid-layout app-section hidden fade-in">
+      <div class="left-panel card glow-subtle dashboard-left dashboard-stack">
+        <header class="dashboard-header">
+          <div>
+            <p class="step-label">Your wellness dashboard</p>
+            <h2 id="dash-greeting">Welcome!</h2>
+          </div>
+          <div class="progress-badge" id="yogi-level-badge">Beginner</div>
+        </header>
+
+        <section class="profile-badge-panel">
+          <div class="panel-heading">
+            <h3>Health profile</h3>
+            <p class="text-muted">Your intake summary that drives pose filtering and coaching.</p>
+          </div>
+          <div id="health-badge-strip" class="health-badges">
+            <!-- Populated dynamically with pills for conditions -->
+          </div>
+        </section>
+
+        <section class="gamification-panel glass-panel">
+          <div class="text-center stat-block">
+            <div class="stat-label">Zen Points</div>
+            <div id="dash-zen-points" class="stat-value primary-color">0</div>
+          </div>
+          <div class="text-center stat-block">
+            <div class="stat-label">Streak</div>
+            <div id="dash-streak" class="stat-value success-color">0</div>
+          </div>
+          <div class="text-center stat-block">
+            <div class="stat-label">Total Time</div>
+            <div id="dash-calories" class="stat-value warning-color">0 mins</div>
+          </div>
+        </section>
+
+        <section id="dashboard-quick-actions" class="dashboard-widgets">
+          <button type="button" class="widget-card clickable action-card" id="open-customization-btn">
+            <span class="widget-icon">⚙️</span>
+            <h4>Customize Session</h4>
+            <p>Tell ZenAI how you want today’s practice adapted or check a pose.</p>
+          </button>
+          <div class="widget-card mood-card">
+            <h4>Change mood</h4>
+            <label class="sr-only" for="dash-mood-select">Change mood</label>
+            <select id="dash-mood-select">
+              <option value="great">Great</option>
+              <option value="good">Good</option>
+              <option value="neutral">Neutral</option>
+              <option value="tired">Tired</option>
+              <option value="anxious">Anxious</option>
+              <option value="pain">In Pain</option>
+            </select>
+          </div>
+          <div class="widget-card mood-card">
+            <h4>AI backend</h4>
+            <label class="sr-only" for="dash-ai-provider-select">AI backend</label>
+            <select id="dash-ai-provider-select">
+              <option value="ollama">Ollama (Local)</option>
+              <option value="openrouter">OpenRouter (Online)</option>
+              <option value="genai">GenAI Studio (Google)</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="chart-card">
+          <div class="panel-heading">
+            <h3>Wellness radar matrix</h3>
+            <p class="text-muted">A quick view of your balance across movement and recovery.</p>
+          </div>
+          <div class="chart-container radar-chart-wrapper">
+            <canvas id="wellness-radar-chart"></canvas>
+          </div>
+        </section>
+
+        <section class="history-card">
+          <div class="panel-heading">
+            <h3>Your past sessions</h3>
+          </div>
+          <div id="history-container" class="history-list">
+            <p class="text-muted">No history yet.</p>
+          </div>
+        </section>
+
+        <section id="weekly-report-card" class="history-card weekly-report-card hidden">
+          <div class="panel-heading">
+          <div class="card-header-flex" style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem;">
+            <h3 style="margin:0">Weekly AI Report</h3>
+            <button class="icon-btn" onclick="window.speakText(document.getElementById('weekly-report-card').innerText)" style="font-size:1.2rem; cursor:pointer;" title="Listen to Report">🔊</button>
+          </div>
+          <p class="text-muted" id="weekly-report-meta">Analyzing your week...</p>
+          </div>
+          <p id="weekly-report-summary" class="text-muted">Complete a few sessions to unlock your weekly summary.</p>
+          <div class="weekly-kpis">
+            <span id="weekly-total-sessions" class="badge">0 sessions</span>
+            <span id="weekly-total-minutes" class="badge">0 mins</span>
+            <span id="weekly-avg-accuracy" class="badge">0% avg form</span>
+          </div>
+          <div class="weekly-grid">
+            <div>
+              <strong>Achievements</strong>
+              <ul id="weekly-achievements" class="alternatives-list"></ul>
+            </div>
+            <div>
+              <strong>Next week goals</strong>
+              <ul id="weekly-goals" class="alternatives-list"></ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="right-panel card dashboard-stack dashboard-plan-card">
+        <header class="section-heading compact" style="display:flex; align-items:center; justify-content:space-between;">
+          <div style="flex:1">
+            <p class="step-label">AI generated</p>
+            <h2 class="text-center" style="margin:0">Today's AI Power Plan</h2>
+          </div>
+          <button class="icon-btn" onclick="window.speakText(document.getElementById('ai-rationale-box').innerText)" style="font-size:1.5rem; cursor:pointer;" title="Listen to Plan">🔊</button>
+        </header>
+
+        <div id="ai-rationale-box" class="ai-rationale">Loading AI recommendations...</div>
+
+        <div id="ai-mood-adjustment-box" class="hidden ai-adjustment-box"></div>
+
+        <div id="plan-details" class="pose-card-grid ai-plan-grid">
+          <!-- Dynamically injected pose cards -->
+        </div>
+
+        <div class="button-group action-stack">
+          <button id="start-yoga-btn" class="btn primary-btn pulse-anim">Start Session</button>
+          <button id="open-customization-plan-btn" class="btn secondary-btn">Customize</button>
+          <button id="change-goal-btn" class="btn secondary-btn">Profile</button>
+          <button id="logout-btn" class="btn warning-btn">Logout</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="session-section" class="hidden fade-in session-shell">
+      <div class="voice-badge" id="voice-indicator">Voice active: "ZenAI Pause", "Resume", "Skip", "Help"</div>
+
+      <div class="session-header session-toolbar">
+        <button id="back-to-dash-btn" class="btn secondary-btn small-btn">Back</button>
+        <h2 id="current-pose-title" class="text-glow session-title">Pose Name</h2>
+        <div class="badges session-badges">
+          <span class="badge" id="session-status">Active</span>
+          <span class="badge counter" id="pose-counter">Reps: 0/0</span>
+        </div>
+        <button id="open-coach-btn" class="btn primary-btn small-btn">Coach</button>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-fill" id="rep-progress-fill"></div>
+      </div>
+
+      <div class="video-container glass-panel session-video">
+        <video id="webcam" autoplay playsinline></video>
+        <canvas id="output_canvas"></canvas>
+
+        <div id="breathing-overlay" class="hidden breathing-overlay">
+          <h3 id="breathing-text">Pranayama intermission</h3>
+          <div id="breathing-circle" class="breathing-anim"></div>
+        </div>
+
+        <div id="risk-badge" class="risk-badge hidden">
+          <div><span id="risk-icon">Active</span> <span id="risk-text">SAFE</span></div>
+          <div id="risk-warning-text" class="risk-warning-text"></div>
+        </div>
+
+        <div id="instruction-overlay" class="instruction-overlay">
+          <h3 id="instruction-title">Get into position</h3>
+          <div class="timer-circle" id="timer-circle">
+            <span id="instruction-timer">5.0s</span>
+          </div>
+        </div>
+
+        <div class="reference-overlay highlight-edge">
+          <img id="pose-reference-img" src="" alt="Reference">
+          <div class="reference-label">Correct Form</div>
+        </div>
+
+        <div class="feedback-overlay">
+          <div id="feedback-icon" class="status-icon pulse-soft">AI</div>
+          <div id="feedback-message">Analyzing posture...</div>
+        </div>
+      </div>
+
+      <div id="recommendation-banner" class="recommendation-banner">
+        <strong>AI Coach:</strong> <span id="recommendation-text">Analyzing performance...</span>
+      </div>
+
+      <div class="button-group session-actions">
+        <button id="pause-resume-btn" class="btn secondary-btn">Pause Workout</button>
+        <button id="open-customization-session-btn" class="btn secondary-btn">Customize Session</button>
+        <button id="end-session-btn" class="btn warning-btn">Quit Session</button>
+      </div>
+    </section>
+
+    <section id="completion-section" class="grid-layout app-section hidden fade-in">
+      <div class="left-panel card glow-strong completion-card">
+        <h2 class="text-glow">Session Completed!</h2>
+
+        <div id="ai-debrief-box" class="ai-debrief">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <h3 id="debrief-headline" style="margin:0">Generating AI debrief...</h3>
+            <button class="icon-btn" onclick="window.speakText(document.getElementById('ai-debrief-box').innerText)" style="font-size:1.3rem; cursor:pointer;" title="Listen to Debrief">🔊</button>
+          </div>
+          <p id="debrief-summary">Please wait...</p>
+          <ul id="debrief-tips" class="debrief-tips"></ul>
+        </div>
+
+        <div class="stats-summary">
+          <div class="text-center summary-stat"><span id="summary-reps" class="summary-value">0</span>Reps</div>
+          <div class="text-center summary-stat"><span id="summary-accuracy" class="summary-value">100%</span>Accuracy</div>
+          <div class="text-center summary-stat"><span id="summary-points" class="summary-value">+0</span>Zen Pts</div>
+        </div>
+
+        <button id="return-home-btn" class="btn primary-btn w-100">Return to Dashboard</button>
+      </div>
+
+      <div class="right-panel card completion-chart-card">
+        <h2 class="text-center text-glow">Form Accuracy Breakdown</h2>
+        <div class="chart-container completion-chart-shell">
+          <canvas id="analytics-chart"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="customization-modal" class="hidden modal-overlay">
+    <section class="modal-card checker-modal-card" role="dialog" aria-modal="true" aria-labelledby="customization-title">
+      <div class="modal-header">
+        <div>
+          <p class="step-label">Customization</p>
+          <h2 id="customization-title">Customize Your Practice</h2>
+        </div>
+        <button class="close-modal-btn" id="close-customization-btn" aria-label="Close customization">X</button>
+      </div>
+      <div class="modal-body checker-body">
+        <p id="customization-intro" class="text-muted">Describe how you'd like to modify today’s routine or enter a custom pose to check its safety.</p>
+        <div class="checker-input-row">
+          <label class="sr-only" for="customization-input">Customization request or pose name</label>
+          <input type="text" id="customization-input" placeholder="e.g. namaste, low-back support, or gentle balance focus">
+          <div class="button-group-inline">
+            <button id="check-pose-btn" class="btn secondary-btn small-btn">Check Pose</button>
+            <button id="customization-submit-btn" class="btn primary-btn small-btn">Customize</button>
+          </div>
+        </div>
+
+        <div id="pose-checker-result" class="hidden verdict-card">
+          <div id="pose-verdict-badge" class="badge verdict-badge">Pending</div>
+          <p id="pose-verdict-reason" class="verdict-reason"></p>
+          <div id="pose-alternatives-container" class="hidden alternatives-block">
+            <strong>Safer alternatives</strong>
+            <ul id="pose-alternatives-list" class="alternatives-list"></ul>
+          </div>
+        </div>
+
+        <div id="customization-result" class="hidden verdict-card">
+          <div id="customization-verdict-badge" class="badge verdict-badge">ZenAI Advice</div>
+          <p id="customization-verdict-text" class="verdict-reason"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
